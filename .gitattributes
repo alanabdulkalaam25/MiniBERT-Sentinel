@@ -1,0 +1,9 @@
+# Normalize line endings for cross-platform contributors.
+* text=auto eol=lf
+
+# Binary assets — never convert.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.safetensors binary
+*.zip binary
