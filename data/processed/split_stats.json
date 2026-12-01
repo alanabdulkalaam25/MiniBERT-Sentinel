@@ -1,0 +1,37 @@
+{
+  "rows_raw": 5572,
+  "ham_raw": 4825,
+  "spam_raw": 747,
+  "spam_ratio_raw": 0.134063,
+  "rows_before_dedupe": 5572,
+  "rows_after_dedupe": 5157,
+  "duplicates_removed": 415,
+  "duplicate_rate": 0.07448,
+  "duplicate_keys_with_conflicting_labels": 0,
+  "splits": {
+    "train": {
+      "rows": 4125,
+      "ham": 3611,
+      "spam": 514,
+      "spam_ratio": 0.124606
+    },
+    "validation": {
+      "rows": 516,
+      "ham": 452,
+      "spam": 64,
+      "spam_ratio": 0.124031
+    },
+    "test": {
+      "rows": 516,
+      "ham": 452,
+      "spam": 64,
+      "spam_ratio": 0.124031
+    }
+  },
+  "seed": 42,
+  "split_fractions": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  }
+}
