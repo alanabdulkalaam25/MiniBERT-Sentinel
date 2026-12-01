@@ -68,7 +68,7 @@ P(spam)=0.998 against the 0.31 threshold.*
 
 ```mermaid
 flowchart LR
-    A[UCI SMS Spam Collection<br/>5,572 raw messages] --> B[Dedupe<br/>normalize + drop 415 duplicates]
+    A[UCI SMS Spam Collection<br/>5,574 raw messages] --> B[Dedupe<br/>normalize + drop 415 duplicates]
     B --> C[Stratified 80/10/10 split<br/>seed 42]
     C --> D[TF-IDF + Logistic Regression<br/>baseline]
     C --> E[Fine-tune DistilBERT<br/>weighted CE, early stopping]
@@ -84,18 +84,24 @@ flowchart LR
 
 | Step | Count |
 |---|---|
-| Raw rows in the UCI file used | 5,572 |
-| Ham / spam before dedupe | 4,825 / 747 (13.41% spam) |
+| Raw rows in the UCI file | 5,574 (4,827 ham / 747 spam) |
+| Rows loaded by the current parser | 5,572 (4,825 ham / 747 spam) — 2 messages merged by quote handling |
 | Exact duplicates after lowercase + whitespace normalization | 415 (7.45%) |
 | Rows after dedupe | 5,157 |
 | Train / validation / test | 4,125 / 516 / 516 |
 | Spam ratio in each split | 12.46% / 12.40% / 12.40% |
 
-The often-quoted 5,574-row count comes from a different copy of the corpus; the
-UCI archive downloaded on 2026-12-01 contains 5,572 rows. Deduplication removes
-more spam than ham, so the post-dedupe spam ratio is 12.46%, not 13.4%. Splits
-are stratified on the post-dedupe data and no normalized message appears in two
-splits (asserted by a test).
+The UCI file contains 5,574 rows. The loader used for the shipped artifacts reads
+5,572: pandas' default CSV quote handling merges two messages that begin with an
+unmatched double quote (0.04% of the corpus, both ham). This does not change any
+conclusion. The one-line fix is `quoting=csv.QUOTE_NONE`; because the processed
+splits and every reported metric were produced from the 5,572-row load, the fix
+must be followed by `make data && make train && make eval` rather than mixed with
+the current numbers. Full evidence is in `reports/DATA_NOTES.md`.
+
+Deduplication removes more spam than ham, so the post-dedupe spam ratio is
+12.46%, not 13.4%. Splits are stratified on the post-dedupe data and no normalized
+message appears in two splits (asserted by a test).
 
 Source: [UCI SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection),
 Almeida, Gómez Hidalgo & Yamakami (2011). Downloaded from
@@ -169,6 +175,10 @@ Raw message text is never logged.
   systematically obfuscated campaign can still evade the model.
 - Messages are truncated at 128 tokens; the measured truncation rate is in
   `reports/metrics.json`.
+- The shipped splits were produced from 5,572 of the 5,574 raw rows because two
+  messages begin with an unmatched double quote and are merged by pandas' default
+  parser. Both are ham, the effect on every metric is negligible, and the reason
+  the fix was documented rather than hot-patched is in `reports/DATA_NOTES.md`.
 - A false positive blocks a legitimate message. This is a statistical signal,
   not a phishing verdict, and should be combined with URL reputation and rules.
   In a manual probe (not part of the test set), a legitimate message — "Your
