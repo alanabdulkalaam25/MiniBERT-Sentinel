@@ -1,0 +1,40 @@
+{
+  "chosen_threshold": 0.31,
+  "chosen_on": "validation",
+  "max_acceptable_fpr": 0.02,
+  "constraint_satisfied": true,
+  "selection_rule": "max F1 subject to FPR <= max_acceptable_fpr",
+  "validation_metrics_at_threshold": {
+    "threshold": 0.31,
+    "accuracy": 0.994186,
+    "precision": 1.0,
+    "recall": 0.953125,
+    "f1": 0.976,
+    "roc_auc": 0.997546,
+    "pr_auc": 0.988598,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.046875,
+    "confusion_matrix": {
+      "tn": 452,
+      "fp": 0,
+      "fn": 3,
+      "tp": 61,
+      "labels": [
+        [
+          "ham",
+          "spam"
+        ],
+        [
+          "ham",
+          "spam"
+        ]
+      ],
+      "layout": "rows=true [ham, spam], cols=pred [ham, spam]"
+    },
+    "support": {
+      "ham": 452,
+      "spam": 64,
+      "total": 516
+    }
+  }
+}

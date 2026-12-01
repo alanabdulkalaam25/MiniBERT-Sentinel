@@ -1,0 +1,12 @@
+{
+  "max_length": 128,
+  "samples": 5157,
+  "samples_truncated": 7,
+  "pct_truncated": 0.1357,
+  "token_length_mean": 25.02,
+  "token_length_median": 19,
+  "token_length_p95": 54,
+  "token_length_p99": 76,
+  "token_length_max": 238,
+  "evaluated_on": "all splits (train + validation + test)"
+}
