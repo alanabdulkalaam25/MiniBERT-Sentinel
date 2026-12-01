@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Model weights and raw data never go in git
+models/
+data/raw/
+
+# Local logs / OS noise
+reports/*.log
+.env
+.DS_Store
+Thumbs.db
