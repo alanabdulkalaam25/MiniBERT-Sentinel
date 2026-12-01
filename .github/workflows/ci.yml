@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU-only torch
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download UCI SMS Spam Collection
+        run: |
+          mkdir -p data/raw/uci
+          curl -sSL -o data/raw/smsspamcollection.zip \
+            "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip"
+          unzip -o data/raw/smsspamcollection.zip -d data/raw/uci
+
+      - name: Prepare data (dedupe + stratified split)
+        run: python -m src.data
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: Train the TF-IDF baseline (smoke test)
+        run: python -m src.baseline
